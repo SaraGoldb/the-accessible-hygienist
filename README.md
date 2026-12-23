@@ -2,26 +2,8 @@
 
 The Accessible Hygienist Care Tracker is a clinical session-logging app designed for caregivers of patients with dementia. It enables caregivers to record oral hygiene sessions, track behavioral triggers and what helps, log visual clinical findings, and generate a personalized AI-powered care plan — all tied to individual patient profiles.
 
-## Status
-
-This zip contains a fully working **V1** (localStorage-based, no login)
-rebuilt with Tailwind CSS, plus the **dependencies installed** for the V2
-stack (Clerk, Supabase, Stripe) — but those three are not wired up yet.
-That's the next step.
-
-## Setup
-
-```bash
-pnpm install
-cp .env.local.example .env.local
-# edit .env.local and add your real ANTHROPIC_API_KEY at minimum
-pnpm dev
-```
-
-Open http://localhost:3000 — the app works fully (add patients, log
-sessions, see insights, generate AI care plans) using only the
-Anthropic key. Clerk/Supabase/Stripe keys are only needed once those
-features are built.
+## Tech Stack
+Next.js · React · Supabase (PostgreSQL, Row Level Security) · Clerk · Stripe · Anthropic Claude API · Vercel · Sentry · pnpm · Git · TypeScript · JavaScript · HTML · CSS · Tailwind CSS · shadcn/ui · Radix UI
 
 ## Folder structure
 
@@ -125,12 +107,3 @@ THE-ACCESSIBLE-HYGIENIST/
 ├── README.md
 └── tsconfig.json
 ```
-
-## Next steps toward V2
-
-1. Add Clerk auth (`middleware.ts`, wrap layout in `<ClerkProvider>`, add
-   `app/sign-in/[[...sign-in]]/page.tsx`)
-2. Replace `lib/storage.ts` with Supabase reads/writes — `lib/supabase/client.ts`
-   and `lib/supabase/server.ts`
-3. Add Stripe checkout (`app/api/checkout/route.ts`) and webhook listener
-   (`app/api/stripe/webhook/route.ts`)
