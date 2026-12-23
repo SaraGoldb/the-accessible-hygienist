@@ -9,33 +9,38 @@ Next.js · React · Supabase (PostgreSQL, Row Level Security) · Clerk · Stripe
 
 ```
 app/
-  layout.tsx            Fonts (next/font/google) + global styles
-  page.tsx               Renders the app
-  globals.css             Tailwind v4 theme (@theme block — all colors/fonts)
+  layout.tsx                   Fonts (next/font/google) + global styles
+  page.tsx                     Renders the app
+  globals.css                  Tailwind v4 theme (@theme block — all colors/fonts)
   api/generate-plan/route.ts   Server-side Anthropic proxy (API key never reaches browser)
 
 components/
-  HomePage.tsx   Root client component — owns all state
+  HomePage.tsx                 Root client component — owns all state
   PatientList.tsx
   AddPatient.tsx
-  PatientDashboard.tsx          Tab shell (Log/Insights/Care Plan/History)
+  PatientDashboard.tsx         Tab shell (Log/Insights/Care Plan/History)
   tabs/
     LogTab.tsx
     InsightsTab.tsx
     CarePlanTab.tsx
     HistoryTab.tsx
   ui/
-    Pill.tsx, Card.tsx, SectionHead.tsx, StatTile.tsx, InsightRow.tsx, Toast.tsx
+    Pill.tsx
+    Card.tsx
+    SectionHead.tsx
+    StatTile.tsx
+    InsightRow.tsx
+    Toast.tsx
 
 lib/
-  types.ts        Patient / Session TypeScript interfaces
-  constants.ts     Triggers, helps, tools, moods, etc. (clinical reference data)
-  utils.ts          uid(), fmtDate(), countField(), topN(), toggle()
-  colors.ts         Hex lookup for the handful of runtime-dynamic colors
-                     (Tailwind can't generate classes from a JS variable,
-                     so mood/urgency colors use this instead)
-  storage.ts        localStorage load/save (V1 — replace with Supabase for V2)
-  seed.ts            Sample patient + sessions shown on first load
+  types.ts                    Patient / Session TypeScript interfaces
+  constants.ts                Triggers, helps, tools, moods, etc. (clinical reference data)
+  utils.ts                    uid(), fmtDate(), countField(), topN(), toggle()
+  colors.ts                   Hex lookup for the handful of runtime-dynamic colors
+                                 (Tailwind can't generate classes from a JS variable,
+                                 so mood/urgency colors use this instead)
+  storage.ts                  localStorage load/save (V1 — replace with Supabase for V2)
+  seed.ts                     Sample patient + sessions shown on first load
 ```
 
 # Tree
