@@ -94,7 +94,8 @@ export async function POST(req: NextRequest) {
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: process.env.NODE_ENV === 'development' ? 'claude-haiku-4-5-20251001' : 'claude-sonnet-5', // swap for a different model if you prefer
+        // use the cheaper haiku model everywhere so the api credit lasts longer
+        model: 'claude-haiku-4-5-20251001',
         max_tokens: 1000,
         messages: [{ role: "user", content: buildPrompt(patient, sessions) }],
       }),

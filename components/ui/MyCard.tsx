@@ -3,7 +3,7 @@ export function Card({
   className = "",
   highlight = false,
   highlightColor,
-}: {
+}: { 
   children: React.ReactNode;
   className?: string;
   highlight?: boolean;
