@@ -1,6 +1,6 @@
 "use client";
 
-import { Card } from "@/components/ui/Card";
+import { Card } from "@/components/ui/MyCard";
 
 export function ConfirmModal({
   title,
@@ -20,7 +20,7 @@ export function ConfirmModal({
   return (
     <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 px-5">
       <Card className="max-w-sm w-full">
-        <div className="text-center text-xl font-display font-bold text-ink mb-4">
+        <div className="text-center text-xl font-heading font-bold text-ink mb-4">
           {title}
         </div>
         <div className="text-center text-base text-ink-md font-body leading-relaxed mb-7">

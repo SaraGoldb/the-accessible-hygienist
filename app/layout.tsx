@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ClerkProvider, Show, UserButton } from '@clerk/nextjs'
 import { Playfair_Display, Lato } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const playfairDisplay = Playfair_Display({
   subsets: ["latin"],
@@ -25,14 +26,22 @@ export const metadata: Metadata = {
 // use font variable names instead of className so the variable can be used anywhere in the app, not just on the body
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-      <html lang="en">
-        <body className={`${playfairDisplay.variable} ${lato.variable}`}>
-          <ClerkProvider>
-            <Show when="signed-in">
-              <UserButton appearance={{ elements: { rootBox: "fixed top-4 right-4 z-50"}}}/>
-            </Show>
-            {children}
-          </ClerkProvider>
+      <html lang="en" suppressHydrationWarning>
+        <body className={`${playfairDisplay.variable} ${lato.variable}`}>  
+            <ClerkProvider>
+              <Show when="signed-in">
+                <UserButton appearance={{ elements: { rootBox: "fixed top-4 right-4 z-50"}}}/>
+              </Show>
+              {/* for light and dark mode switching */}
+              <ThemeProvider
+                attribute="class"
+                defaultTheme="system"
+                enableSystem
+                disableTransitionOnChange
+              >
+                {children}
+              </ThemeProvider>
+            </ClerkProvider>
         </body>
       </html>
   );

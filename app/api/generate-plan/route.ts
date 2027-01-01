@@ -2,6 +2,7 @@
 // Called by components/tabs/CarePlanTab.tsx.
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
+import { createClient } from "@/lib/supabase/server";
 import type { Patient, Session } from "@/lib/types";
 
 const SECTIONS = ["IDEAL ROUTINE", "ENVIRONMENT SETUP", "AVOID", "CAREGIVER TIPS"];
@@ -67,6 +68,23 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // Ownership check: confirm the patient id actually belongs to the caller
+  // before spending an Anthropic call on it. Without this, any signed-in
+  // user could pass an arbitrary patient/sessions payload and generate
+  // plans for free, unrelated to their own data — RLS already blocks them
+  // from *reading* someone else's patient, but this route trusted whatever
+  // the client sent, so it needed its own check.
+  const supabase = await createClient();
+  const { data: owned, error: ownershipError } = await supabase
+    .from("patients")
+    .select("id")
+    .eq("id", patient.id)
+    .maybeSingle();
+
+  if (ownershipError || !owned) {
+    return NextResponse.json({ error: "Patient not found" }, { status: 404 });
+  }
+
   try {
     const response = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
@@ -76,7 +94,7 @@ export async function POST(req: NextRequest) {
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: process.env.NODE_ENV === 'development' ? 'claude-haiku-4-5-20251001' : 'claude-sonnet-5', // TODO: swap for a different model string if you prefer
+        model: process.env.NODE_ENV === 'development' ? 'claude-haiku-4-5-20251001' : 'claude-sonnet-5', // swap for a different model if you prefer
         max_tokens: 1000,
         messages: [{ role: "user", content: buildPrompt(patient, sessions) }],
       }),

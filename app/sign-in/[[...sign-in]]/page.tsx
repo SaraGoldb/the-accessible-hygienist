@@ -12,7 +12,7 @@ export default function Page() {
         <div className="w-16 h-16 rounded-full bg-linear-to-br from-sage to-blue flex items-center justify-center text-4xl shrink-0">
           🦷
         </div>
-        <div className="text-4xl font-extrabold text-ink font-display leading-tight">
+        <div className="text-4xl font-extrabold text-ink font-heading leading-tight">
         The Accessible Hygienist
         </div>
         <div className="text-base text-ink-light font-body tracking-wide">

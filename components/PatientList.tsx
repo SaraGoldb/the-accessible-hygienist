@@ -2,7 +2,7 @@
 
 // Home screen — grid of patient cards with name, facility, dementia stage,
 // care team, avg completion, and last session summary.
-import { Card } from "@/components/ui/Card";
+import { Card } from "@/components/ui/MyCard";
 import { avgCompletion, fmtDate, fmtFacilityRoom, pluralize } from "@/lib/utils";
 import { COLOR_HEX } from "@/lib/colors";
 import type { Patient, Session } from "@/lib/types";
@@ -21,7 +21,7 @@ export function PatientList({
   return (
     <div>
       <div className="mb-6">
-        <div className="text-2xl font-display text-ink font-bold mb-3">
+        <div className="text-2xl font-heading text-ink font-bold mb-3">
           My Patients
         </div>
         <div className="text-sm text-ink-light font-body">
@@ -53,7 +53,7 @@ export function PatientList({
 
                 {/* Patient info */}
                 <div className="flex-1 min-w-0">
-                  <div className="text-lg font-bold text-ink font-display">
+                  <div className="text-lg font-bold text-ink font-heading">
                     {p.name}
                   </div>
                   {/*  
@@ -86,7 +86,7 @@ export function PatientList({
 
                 {/* Avg completion badge */}
                 <div className="text-center shrink-0">
-                  <div className="text-xl font-extrabold text-sage font-display">
+                  <div className="text-xl font-extrabold text-sage font-heading">
                     {ptSessions.length > 0 ? avgC + "%" : "—"}
                   </div>
                   <div className="text-sm text-sage font-body">avg</div>

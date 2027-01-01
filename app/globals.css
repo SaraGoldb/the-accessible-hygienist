@@ -1,42 +1,131 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-@theme {
-  --color-sage: #6b9a78;
-  --color-sage-muted: #7fb18d;
-  --color-sage-dark: #4a7258;
-  --color-sage-light: #eaf2ec;
+@custom-variant dark (&:is(.dark *));
 
-  --color-blue: #5278a0;
-  --color-blue-light: #dde9f5;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 
-  --color-mauve: #9a7088;
-  --color-mauve-light: #f2e8ef;
-
-  --color-cream: #f9f6f0;
-  --color-parchment: #f2ede4;
-
-  --color-ink: #252320;
-  --color-ink-md: #5a5550;
-  --color-ink-light: #8a857e;
-
-  --color-line: #ddd8d0;
-  --color-line-light: #ede9e2;
-
-  --color-red: #b85c5c;
-  --color-red-light: #fbeaea;
-
-  --color-amber: #b88a3a;
-  --color-amber-light: #fdf4e2;
-
-  --color-green: #4e8860;
-  --color-green-light: #e5f2ea;
-
-  --color-teal: #4a8a8a;
-  --color-teal-light: #e2f2f2;
+  /* Brand color names stay available as Tailwind utilities (bg-sage,
+     text-mauve, ...) since they're used throughout the existing app. */
+  --color-sage: var(--sage);
+  --color-sage-muted: var(--sage-muted);
+  --color-sage-dark: var(--sage-dark);
+  --color-sage-light: var(--sage-light);
+  --color-blue: var(--blue);
+  --color-blue-light: var(--blue-light);
+  --color-mauve: var(--mauve);
+  --color-mauve-light: var(--mauve-light);
+  --color-cream: var(--cream);
+  --color-parchment: var(--parchment);
+  --color-ink: var(--ink);
+  --color-ink-md: var(--ink-md);
+  --color-ink-light: var(--ink-light);
+  --color-line: var(--line);
+  --color-line-light: var(--line-light);
+  --color-red: var(--red);
+  --color-red-light: var(--red-light);
+  --color-amber: var(--amber);
+  --color-amber-light: var(--amber-light);
+  --color-green: var(--green);
+  --color-green-light: var(--green-light);
+  --color-teal: var(--teal);
+  --color-teal-light: var(--teal-light);
+  --color-orange: var(--orange);
 
   /* if playfair is unavailable, fall back to Georgia, and if Georgia is unavailable, fall back to serif. Similar for body font. */
-  --font-display: var(--font-playfair), Georgia, serif;
+  --font-heading: var(--font-playfair), Georgia, serif;
   --font-body: var(--font-lato), "Helvetica Neue", sans-serif;
+}
+
+:root {
+  /* Original brand palette — single source of truth, referenced below by
+     both the legacy `bg-sage` style utilities and the shadcn tokens. */
+  --sage: #6b9a78;
+  --sage-muted: #7fb18d;
+  --sage-dark: #4a7258;
+  --sage-light: #eaf2ec;
+  --blue: #5278a0;
+  --blue-light: #dde9f5;
+  --mauve: #9a7088;
+  --mauve-light: #f2e8ef;
+  --cream: #f9f6f0;
+  --parchment: #f2ede4;
+  --ink: #252320;
+  --ink-md: #5a5550;
+  --ink-light: #8a857e;
+  --line: #ddd8d0;
+  --line-light: #ede9e2;
+  --red: #b85c5c;
+  --red-light: #fbeaea;
+  --amber: #b88a3a;
+  --amber-light: #fdf4e2;
+  --green: #4e8860;
+  --green-light: #e5f2ea;
+  --teal: #4a8a8a;
+  --teal-light: #e2f2f2;
+  --orange: #c17a43;
+
+  /* shadcn/ui semantic tokens, mapped onto the brand palette above rather
+     than the shadcn defaults — keeps every shadcn primitive on-brand
+     without a second color system to maintain. */
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--sage);
+  --primary-foreground: #ffffff;
+  --secondary: var(--blue-light);
+  --secondary-foreground: var(--blue);
+  --muted: var(--line-light);
+  --muted-foreground: var(--ink-light);
+  --accent: var(--sage-light);
+  --accent-foreground: var(--sage-dark);
+  --destructive: var(--red);
+  --destructive-foreground: #ffffff;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--sage);
+  --radius: 0.75rem;
 }
 
 * {
@@ -46,9 +135,7 @@
 body {
   margin: 0;
   padding: 0;
-  background: #f9f6f0;
-  /* Base font size bumped up from browser default 16px so everything
-     reads comfortably on both mobile and desktop. */
+  background: var(--cream);
   font-size: 16px;
 }
 

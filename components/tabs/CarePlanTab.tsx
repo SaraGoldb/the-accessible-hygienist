@@ -4,7 +4,7 @@
 // the API key off the client) to turn logged sessions into a 4-section
 // personalized care plan, then lets the caregiver export or share it.
 import { useState } from "react";
-import { Card } from "@/components/ui/Card";
+import { Card } from "@/components/ui/MyCard";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Toast } from "@/components/ui/Toast";
 import { PLAN_ICONS } from "@/lib/constants";
@@ -135,7 +135,7 @@ export function CarePlanTab({ patient, sessions }: { patient: Patient; sessions:
         <div className="text-[11px] text-ink-light font-body font-extrabold uppercase mb-1.5">
           Plan for
         </div>
-        <div className="text-base font-bold text-ink font-display">{patient.name}</div>
+        <div className="text-base font-bold text-ink font-heading">{patient.name}</div>
         <div className="text-xs text-ink-light font-body">
           {patient.facility} · {patient.stage}-stage dementia
         </div>

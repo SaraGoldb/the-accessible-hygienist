@@ -17,6 +17,7 @@ import { Toast } from "@/components/ui/Toast";
 import { usePatientQueries, useSessionQueries } from "@/lib/supabase/queries";
 import type { Patient, Session } from "@/lib/types";
 import { ConfirmModal } from "./ui/ConfirmModal";
+import { ThemeToggle } from "@/components/theme-toggle"
 
 // view is "home" | "add" | "edit:{patientId}" | a raw patient id (dashboard)
 type View = string;
@@ -196,6 +197,8 @@ export default function HomePage() {
     // bg-cream on mobile, slightly darker bg on desktop to give the
     // content area visual lift via the white cards.
     <div className="min-h-screen bg-cream md:bg-line-light">
+      <ThemeToggle />
+
       {toast && <Toast msg={`✓ ${toast}`} onDone={() => setToast("")} />}
 
       {pendingRename && (
@@ -217,7 +220,7 @@ export default function HomePage() {
               🦷
             </div>
             <div className="space-y-2">
-              <div className="text-xl font-extrabold text-ink font-display leading-tight">
+              <div className="text-xl font-extrabold text-ink font-heading leading-tight">
                 The Accessible Hygienist
               </div>
               <div className="text-sm text-ink-light font-body tracking-wide">

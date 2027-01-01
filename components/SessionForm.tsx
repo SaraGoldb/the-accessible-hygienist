@@ -1,7 +1,7 @@
 // components/SessionForm.tsx
 "use client";
 
-import { Card } from "@/components/ui/Card";
+import { Card } from "@/components/ui/MyCard";
 import { Pill } from "@/components/ui/Pill";
 import { SectionHead } from "@/components/ui/SectionHead";
 import Combobox from "@/components/ui/Combobox";
@@ -306,7 +306,7 @@ export function SessionForm({
           <span className="text-sm text-ink-light font-body">Severe</span>
           <span 
             style={{ color: discomfortColor }}
-            className="min-w-[30px] text-center font-extrabold text-lg font-display"
+            className="min-w-[30px] text-center font-extrabold text-lg font-heading"
           >
             {form.discomfort}
           </span>

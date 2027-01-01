@@ -3,7 +3,7 @@
 // Pattern-recognition view: stats, best time of day, top triggers/helps/
 // tools, recurring visual findings, and a per-caregiver completion
 // breakdown — all derived client-side from the session history.
-import { Card } from "@/components/ui/Card";
+import { Card } from "@/components/ui/MyCard";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { StatTile } from "@/components/ui/StatTile";
 import { InsightRow } from "@/components/ui/InsightRow";

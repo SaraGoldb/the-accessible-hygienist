@@ -51,14 +51,19 @@ export function LogTab({
     if (!canSubmit) return;
     // Combine caregiver name + title into a single string for storage.
     const caregiver = fmtCaregiver(form.caregiverName, form.caregiverTitle);
-
-    // If this is a new caregiver, add them to the patient's care team.
-    if (addingNew) { onAddCaregiverToTeam(patient.id, caregiver); }
-
-    // Strip caregiverName/caregiverTitle from form — Session/the DB only knows about
+    
+    // Strip caregiverName/caregiverTitle from form — the DB only knows about
     // the single composed `caregiver` string, not the two form-only fields.
     const { caregiverName, caregiverTitle, ...rest } = form;
-    await onSave({ ...rest, caregiver, id: uid(), patientId: patient.id } as Session);
+    const sessionToSave = { ...rest, caregiver, id: uid(), patientId: patient.id } as Session;
+
+    // Wait for both session save and caregiver add to resolve before redirecting to History
+    await Promise.all([addingNew ? onAddCaregiverToTeam(patient.id, caregiver) : Promise.resolve(), onSave(sessionToSave)]);
+
+    //// If this is a new caregiver, add them to the patient's care team.
+    //// if (addingNew) { onAddCaregiverToTeam(patient.id, caregiver); }
+    //// await onSave({ ...rest, caregiver, id: uid(), patientId: patient.id } as Session);
+
     setForm({ ...EMPTY_FORM, date: today() })
     // setAddingNew(false); // reset back to "select from team" mode for next entry
     // Redirect to History is handled by PatientDashboard's onSave wrapper.

@@ -6,7 +6,7 @@
 // decides whether to call addPatient or updatePatient based on whether the
 // returned patient object already has an id.
 import { useState } from "react";
-import { Card } from "@/components/ui/Card";
+import { Card } from "@/components/ui/MyCard";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Pill } from "@/components/ui/Pill";
 import Combobox from "@/components/ui/Combobox";
@@ -94,7 +94,7 @@ export function AddPatient({
         >
           ←
         </button>
-        <span className="text-xl font-display font-bold text-ink">
+        <span className="text-xl font-heading font-bold text-ink">
           {isEditing ? "Edit Patient" : "New Patient"}
         </span>
       </div>

@@ -70,7 +70,7 @@ export function PatientDashboard({
           <div className="text-4xl">{patient.avatar}</div>
 
           <div className="flex-1 min-w-0">
-            <div className="text-xl font-bold text-ink font-display">
+            <div className="text-xl font-bold text-ink font-heading">
               {patient.name}
             </div>
             <div className="text-sm text-ink-light font-body pt-1">
@@ -80,7 +80,7 @@ export function PatientDashboard({
 
           {/* Avg completion badge */}
           <div className="text-right shrink-0">
-            <div className="text-xl font-extrabold text-sage font-display">
+            <div className="text-xl font-extrabold text-sage font-heading">
               {avgComp !== null ? avgComp + "%" : "—"}
             </div>
             <div className="text-xs text-ink-light font-body">avg completion</div>

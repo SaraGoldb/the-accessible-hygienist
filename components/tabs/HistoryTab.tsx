@@ -7,7 +7,7 @@
 //     the card scrolls itself back into view
 //   • Delete confirm — inline prompt before removal
 import { useState} from "react";
-import { Card } from "@/components/ui/Card";
+import { Card } from "@/components/ui/MyCard";
 import { SessionForm } from "@/components/SessionForm";
 import {
   MOODS,
@@ -162,7 +162,7 @@ export function HistoryTab({
               {/* ── Summary header ── */}
               <div className="flex justify-between items-start mb-2">
                 <div>
-                  <span className="text-base font-bold text-ink font-display">
+                  <span className="text-base font-bold text-ink font-heading">
                     {fmtDate(s.date)}
                   </span>
                   <span className="text-sm text-ink-light font-body ml-2">
